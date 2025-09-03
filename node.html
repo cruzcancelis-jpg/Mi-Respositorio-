@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Recomendador de Juegos con Aura</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      flex-direction: column;
+      color: white;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 5px #000;
+    }
+    select, button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 10px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+    button {
+      background: rgba(0,0,0,0.6);
+      color: white;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.1);
+    }
+    #game-suggestion {
+      margin-top: 30px;
+      font-size: 24px;
+      font-weight: bold;
+      text-shadow: 0 0 5px #00f, 0 0 10px #00f, 0 0 20px #0ff;
+      min-height: 30px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎮 Recomendador de Juegos 🎮</h1>
+
+  <label for="category">Elige una categoría:</label>
+  <select id="category">
+    <option value="todos">Todos</option>
+    <option value="aventura">Aventura</option>
+    <option value="disparos">Disparos</option>
+    <option value="estrategia">Estrategia</option>
+    <option value="simulacion">Simulación</option>
+  </select>
+
+  <button onclick="recommendGame()">¡Recomiéndame un juego!</button>
+  <div id="game-suggestion">Presiona el botón para ver tu juego.</div>
+
+  <script>
+    const games = {
+      aventura: ["The Legend of Zelda: Breath of the Wild", "Hollow Knight", "Stardew Valley", "Terraria"],
+      disparos: ["Overwatch 2", "Call of Duty: Modern Warfare", "Genshin Impact"], // Fortnite eliminado
+      estrategia: ["Age of Empires IV", "Civilization VI", "StarCraft II", "League of Legends"],
+      simulacion: ["Minecraft", "Animal Crossing: New Horizons", "The Sims 4", "Slime Rancher"],
+    };
+
+    function recommendGame() {
+      const category = document.getElementById("category").value;
+      let pool = [];
+
+      if (category === "todos") {
+        pool = [...games.aventura, ...games.disparos, ...games.estrategia, ...games.simulacion];
+      } else {
+        pool = games[category];
+      }
+
+      const suggestionElement = document.getElementById("game-suggestion");
+
+      if(pool.length === 0){
+        suggestionElement.textContent = "No hay juegos en esta categoría";
+        return;
+      }
+
+      let spins = 20;
+      let i = 0;
+
+      // ---- Efecto de aura ----
+      let hue = 0;
+      const auraInterval = setInterval(() => {
+        hue = (hue + 5) % 360;
+        suggestionElement.style.textShadow = `0 0 5px hsl(${hue}, 100%, 50%), 0 0 10px hsl(${hue}, 100%, 50%), 0 0 20px hsl(${hue}, 100%, 50%)`;
+      }, 50);
+
+      // ---- Ruleta de juegos ----
+      const spinInterval = setInterval(() => {
+        const randomIndex = Math.floor(Math.random() * pool.length);
+        suggestionElement.textContent = pool[randomIndex];
+        i++;
+        if (i >= spins) {
+          clearInterval(spinInterval);
+          clearInterval(auraInterval);
+          suggestionElement.style.textShadow = `0 0 15px #0ff, 0 0 25px #0ff, 0 0 35px #0ff`; // aura final
+        }
+      }, 100);
+    }
+  </script>
+</body>
+</html>
+
+<img src="https://postimg.cc/DWksPQHW.png" class="sticker" style="top:50px; left:30px;">
